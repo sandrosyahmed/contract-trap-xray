@@ -1,0 +1,13 @@
+BALANCED FREELANCE SERVICES AGREEMENT
+
+1. Scope & IP
+Upon full payment, Client owns all custom deliverables specified in the Statement of Work. Contractor retains ownership of pre-existing libraries, frameworks, and independent side projects.
+
+2. Payment Terms
+Invoices are due Net-15 from receipt and are independent of third-party client collections.
+
+3. Liability Cap
+Each party's aggregate liability is capped at the total fees paid under this Statement of Work during the preceding 12 months.
+
+4. Termination
+Either party may terminate with 14 days' written notice, with payment due for all work completed to date.

@@ -1,0 +1,13 @@
+SAAS PLATFORM TERMS OF SERVICE
+
+1. Content License & AI Training
+By uploading files or prompts, you grant Provider a worldwide, perpetual, irrevocable, sublicensable, royalty-free license to use, commercialize, and train machine learning and artificial intelligence models on your content.
+
+2. Subscription & Auto-Renewal
+Annual subscriptions automatically renew for successive annual terms unless written notice is received at least 60 days prior to the renewal date.
+
+3. Modifications
+Provider reserves the right to modify these terms and pricing at any time at its sole discretion without prior notice.
+
+4. Governing Law
+All disputes are subject to the exclusive jurisdiction of the courts located in Delaware, waiving any objection to venue or inconvenient forum.

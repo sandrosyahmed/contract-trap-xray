@@ -1,0 +1,32 @@
+{
+  "name": "contract-trap-xray",
+  "version": "1.0.0",
+  "description": "100% client-side fine-print, NDA, freelance contract & Terms of Service red-flag scanner with plain-English explanations and copyable redline counter-clauses.",
+  "type": "module",
+  "bin": {
+    "contract-trap-xray": "./bin/contract-trap-xray.mjs"
+  },
+  "exports": {
+    ".": "./src/analyzer.mjs",
+    "./rules": "./src/rules.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node ./bin/contract-trap-xray.mjs ./examples/predatory-freelance.txt"
+  },
+  "keywords": [
+    "legal-tech",
+    "contract-review",
+    "freelance",
+    "terms-of-service",
+    "nda",
+    "redline",
+    "privacy-first",
+    "zero-dependencies"
+  ],
+  "author": "sandrosyahmed",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

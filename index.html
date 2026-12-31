@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contract Trap X-Ray — Fine-Print &amp; NDA Red-Flag Scanner</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b0f14; color: #e6edf3; }
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 20px 60px; }
+      header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; border-bottom: 1px solid #21262d; padding-bottom: 18px; }
+      .eyebrow { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 999px; background: #261418; color: #ff7b72; border: 1px solid #8b1d24; margin-bottom: 8px; font-weight: 600; }
+      h1 { margin: 0; font-size: 30px; letter-spacing: -0.4px; }
+      p.sub { margin: 6px 0 0; color: #8b949e; font-size: 14px; max-width: 680px; }
+      .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      button { background: #161b22; color: #e6edf3; border: 1px solid #30363d; border-radius: 8px; padding: 8px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+      button:hover { border-color: #58a6ff; }
+      button.primary { background: #238636; border-color: #2ea043; }
+      button.primary:hover { background: #2ea043; }
+      .score-banner { margin-top: 20px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; background: #161b22; border: 1px solid #21262d; border-radius: 14px; padding: 18px 22px; }
+      @media (max-width: 760px) { .score-banner { grid-template-columns: 1fr; } }
+      .score-num { font-size: 40px; font-weight: 800; line-height: 1; }
+      .SAFE { color: #3fb950; }
+      .CAUTION { color: #e3b341; }
+      .RISKY { color: #db6d28; }
+      .DANGEROUS { color: #f85149; }
+      .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+      .panel { background: #161b22; border: 1px solid #21262d; border-radius: 14px; padding: 16px; }
+      .panel-title { font-size: 12.5px; font-weight: 600; color: #8b949e; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+      textarea { width: 100%; min-height: 300px; padding: 14px; border-radius: 10px; background: #0d1117; color: #e6edf3; border: 1px solid #21262d; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.55; }
+      .xray-doc { margin-top: 14px; padding: 14px; border-radius: 10px; background: #0d1117; border: 1px solid #21262d; font-size: 13px; line-height: 1.65; white-space: pre-wrap; max-height: 300px; overflow: auto; }
+      mark.CRITICAL { background: rgba(248, 81, 73, 0.28); color: #ffdcd7; border-bottom: 2px solid #f85149; padding: 1px 2px; border-radius: 3px; }
+      mark.HIGH { background: rgba(219, 109, 40, 0.28); color: #ffdfb6; border-bottom: 2px solid #db6d28; padding: 1px 2px; border-radius: 3px; }
+      mark.MEDIUM { background: rgba(210, 153, 34, 0.25); color: #f8e3a1; border-bottom: 2px solid #d29922; padding: 1px 2px; border-radius: 3px; }
+      mark.LOW { background: rgba(88, 166, 255, 0.22); color: #cae8ff; border-bottom: 2px solid #58a6ff; padding: 1px 2px; border-radius: 3px; }
+      .trap { background: #0d1117; border: 1px solid #21262d; border-left: 4px solid #f85149; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+      .trap.HIGH { border-left-color: #db6d28; }
+      .trap.MEDIUM { border-left-color: #d29922; }
+      .trap.LOW { border-left-color: #58a6ff; }
+      .trap-meta { font-size: 11px; color: #8b949e; text-transform: uppercase; }
+      .trap-title { font-size: 15px; font-weight: 700; margin: 4px 0 6px; }
+      .trap-why { font-size: 13px; color: #c9d1d9; margin: 0 0 10px; line-height: 1.5; }
+      .counter-box { background: #101b15; border: 1px solid #23863666; border-radius: 8px; padding: 10px 12px; font-size: 12.5px; color: #a5f3bc; line-height: 1.5; }
+      .email-box { margin-top: 18px; background: #161b22; border: 1px solid #21262d; border-radius: 14px; padding: 16px; }
+      pre.email { margin: 10px 0 0; background: #0d1117; border: 1px solid #21262d; border-radius: 10px; padding: 14px; white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12.5px; color: #c9d1d9; }
+      .disclaimer { margin-top: 22px; font-size: 11.5px; color: #6e7681; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <span class="eyebrow">100% Private · Zero Server Upload · Client-Side X-Ray</span>
+          <h1>Contract Trap X-Ray</h1>
+          <p class="sub">Paste any freelance contract, job offer, NDA, or SaaS Terms of Service to expose hidden IP grabs, unlimited liability, silent auto-renewals, and get copyable redline counter-clauses.</p>
+        </div>
+        <button id="copyEmailTop" class="primary">Copy Redline Negotiation Email</button>
+      </header>
+
+      <div class="presets">
+        <button data-file="./examples/predatory-freelance.txt">Predatory Freelance Contract</button>
+        <button data-file="./examples/tech-job-offer.txt">Aggressive Tech Job Offer + NDA</button>
+        <button data-file="./examples/ai-saas-tos.txt">AI SaaS Terms of Service</button>
+        <button data-file="./examples/fair-freelance.txt">Fair Balanced Contract</button>
+        <label style="display:inline-flex;align-items:center;gap:6px;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;">
+          Upload .txt / .md
+          <input id="fileUpload" type="file" accept=".txt,.md,.text" style="display:none;" />
+        </label>
+      </div>
+
+      <div class="score-banner">
+        <div>
+          <div style="font-size:11px;color:#8b949e;text-transform:uppercase;">Safety Score</div>
+          <div id="scoreNum" class="score-num">100</div>
+        </div>
+        <div>
+          <div id="verdictTitle" style="font-size:18px;font-weight:700;">SAFE</div>
+          <div id="scoreSub" style="font-size:13px;color:#8b949e;margin-top:4px;"></div>
+        </div>
+        <div id="categoryBadges" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <div class="panel-title"><span>Paste Contract / ToS / NDA</span><span id="wordCount">0 words</span></div>
+          <textarea id="contractInput" placeholder="Paste fine print here..."></textarea>
+          <div class="panel-title" style="margin-top:14px;"><span>Inline Highlighted X-Ray</span></div>
+          <div id="xrayDoc" class="xray-doc"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span id="trapsHeading">Detected Traps (0)</span></div>
+          <div id="trapsList"></div>
+        </div>
+      </div>
+
+      <div class="email-box">
+        <div class="panel-title">
+          <span>Auto-Drafted Redline Negotiation Email</span>
+          <button id="copyEmailBtn" class="primary">Copy Email</button>
+        </div>
+        <pre id="emailPreview" class="email"></pre>
+      </div>
+
+      <p class="disclaimer">Runs 100% locally in your browser — your contract never leaves your device. Informational tool only; not legal advice.</p>
+    </div>
+
+    <script type="module">
+      import { analyzeContract, generateNegotiationEmail } from "./src/analyzer.mjs";
+
+      const input = document.getElementById("contractInput");
+      const xrayDoc = document.getElementById("xrayDoc");
+      const trapsList = document.getElementById("trapsList");
+      const scoreNum = document.getElementById("scoreNum");
+      const verdictTitle = document.getElementById("verdictTitle");
+      const scoreSub = document.getElementById("scoreSub");
+      const trapsHeading = document.getElementById("trapsHeading");
+      const wordCount = document.getElementById("wordCount");
+      const categoryBadges = document.getElementById("categoryBadges");
+      const emailPreview = document.getElementById("emailPreview");
+      let lastEmail = "";
+
+      const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+      function renderHighlighted(text, highlights) {
+        if (!highlights.length) return esc(text);
+        let out = "";
+        let cursor = 0;
+        for (const h of highlights) {
+          if (h.start < cursor) continue;
+          out += esc(text.slice(cursor, h.start));
+          out += `<mark class="${h.severity}" title="${h.ruleId}">${esc(text.slice(h.start, h.end))}</mark>`;
+          cursor = h.end;
+        }
+        out += esc(text.slice(cursor));
+        return out;
+      }
+
+      function runScan() {
+        const text = input.value;
+        const report = analyzeContract(text);
+        lastEmail = generateNegotiationEmail(report);
+
+        wordCount.textContent = `${report.wordCount.toLocaleString()} words`;
+        scoreNum.textContent = `${report.safetyScore}/100`;
+        scoreNum.className = `score-num ${report.verdict}`;
+        verdictTitle.textContent = `Verdict: ${report.verdict}`;
+        verdictTitle.className = report.verdict;
+        scoreSub.textContent = `${report.counts.CRITICAL} Critical · ${report.counts.HIGH} High · ${report.counts.MEDIUM} Medium · ${report.counts.LOW} Low`;
+        trapsHeading.textContent = `Detected Traps (${report.findings.length})`;
+
+        categoryBadges.innerHTML = Object.entries(report.byCategory)
+          .map(([cat, n]) => `<span style="font-size:11.5px;padding:4px 10px;border-radius:999px;background:#0d1117;border:1px solid #30363d;">${esc(cat)}: ${n}</span>`)
+          .join("");
+
+        xrayDoc.innerHTML = renderHighlighted(text, report.highlights);
+        emailPreview.textContent = lastEmail;
+
+        if (report.findings.length === 0) {
+          trapsList.innerHTML = `<div style="color:#3fb950;padding:14px;background:#0d1117;border-radius:10px;border:1px solid #23863666;">No major contract traps detected in this text.</div>`;
+          return;
+        }
+
+        trapsList.innerHTML = report.findings
+          .map(
+            (f, idx) => `<div class="trap ${f.severity}">
+              <div class="trap-meta">${f.severity} · ${f.id} · ${esc(f.category)}</div>
+              <div class="trap-title">${esc(f.title)}</div>
+              <p class="trap-why">${esc(f.whyItHurts)}</p>
+              <div class="counter-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <strong style="font-size:11px;text-transform:uppercase;color:#3fb950;">Suggested Redline Counter-Clause</strong>
+                  <button data-copy-idx="${idx}" style="padding:3px 8px;font-size:11px;">Copy Clause</button>
+                </div>
+                ${esc(f.counterClause)}
+              </div>
+            </div>`,
+          )
+          .join("");
+
+        trapsList.querySelectorAll("[data-copy-idx]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const clause = report.findings[Number(btn.dataset.copyIdx)].counterClause;
+            await navigator.clipboard.writeText(clause);
+            btn.textContent = "Copied!";
+            setTimeout(() => (btn.textContent = "Copy Clause"), 1400);
+          });
+        });
+      }
+
+      async function loadPreset(path) {
+        input.value = await fetch(path).then((r) => r.text());
+        runScan();
+      }
+
+      input.addEventListener("input", runScan);
+      document.querySelectorAll("[data-file]").forEach((b) =>
+        b.addEventListener("click", () => loadPreset(b.dataset.file)),
+      );
+      document.getElementById("fileUpload").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        input.value = await file.text();
+        runScan();
+      });
+      const copyEmail = async (btn) => {
+        await navigator.clipboard.writeText(lastEmail);
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = orig), 1500);
+      };
+      document.getElementById("copyEmailBtn").addEventListener("click", (e) => copyEmail(e.target));
+      document.getElementById("copyEmailTop").addEventListener("click", (e) => copyEmail(e.target));
+
+      loadPreset("./examples/predatory-freelance.txt");
+    </script>
+  </body>
+</html>
